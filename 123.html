@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> তোমার জন্য বিশেষ কিছু </title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        section { 
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            margin: 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        section::before {
+            content: '❤️';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+            z-index: -1;
+        }
+        
+        #welcome::before {
+            content: '💕';
+            top: 10%;
+            left: 10%;
+        }
+        
+        #memories::before {
+            content: '📸';
+            top: 20%;
+            right: 15%;
+        }
+        
+        #proposal::before {
+            content: '💍';
+            bottom: 15%;
+            left: 20%;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        
+        h1 {
+            color: #ff3366;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        h2 {
+            color: #ff3366;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .love-button {
+            background: linear-gradient(45deg, #ff3366, #ff758c);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            margin: 20px;
+            cursor: pointer;
+            width: 80%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.4);
+        }
+        
+        .love-button:active {
+            transform: translateY(1px);
+        }
+        
+        .love-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .love-button:hover::after {
+            left: 100%;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 10px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .photo-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        .photo-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 51, 102, 0.3);
+            animation: falling 8s linear infinite;
+        }
+        
+        @keyframes falling {
+            0% {
+                top: -20px;
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ভাসমান হৃদয় -->
+    <div class="hearts" id="heartsContainer"></div>
+    
+    <!-- প্রথম সেকশন -->
+    <section id="welcome">
+        <h1>হ্যালো প্রিয় ❤️</h1>
+        <p style="color: #666; font-size: 1.2em; margin-bottom: 20px;">একটি বিশেষ জায়গা শুধু তোমার জন্য...</p>
+        <button class="love-button" onclick="nextSection()">
+            শুরু করি 💝
+        </button>
+    </section>
+    
+    <!-- স্মৃতির গ্যালারি -->
+    <section id="memories">
+        <h2> তুমি 📸</h2>
+        <div class="photo-grid">
+            <img src="photo1.jpg" onclick="showMemory(1)" alt="">
+            <img src="photo2.jpg" onclick="showMemory(2)" alt="">
+            <!-- আরও ছবি যোগ করতে পারেন -->
+        </div>
+    </section>
+    
+    <!-- প্রপোজ সেকশন -->
+    <section id="proposal">
+        <h2>তোমাকে একটি খুবই গুরুত্বপূর্ণ প্রশ্ন আছে... 💌</h2>
+        <p style="color: #666; margin-bottom: 30px; font-size: 1.1em;">
+            এই মুহূর্তের জন্য আমি অনেকদিন অপেক্ষা করছিলাম...
+        </p>
+        <button class="love-button" onclick="showProposal()">
+            ক্লিক করুন জানতে চাইতে 💖
+        </button>
+    </section>
+
+    <script>
+        // ভাসমান হৃদয় তৈরি
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        function nextSection() {
+            document.getElementById('memories').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        function showMemory(num) {
+            const messages = [
+                "এই ছবিটির দিনটা মনে আছে?",
+                "তোমার সেই হাসি এখনো মনে আছে...",
+            ];
+            alert(messages[num-1] || "একটি সুন্দর স্মৃতি 💕");
+        }
+        
+        function showProposal() {
+            // আরও রোমান্টিক প্রপোজ
+            const proposalText = "প্রিয়, অনেকদিন ধরে আমি ভাবছিলাম...\n\n" +
+                               "তুমি কি আমার জীবনসঙ্গী হতে চাইবে?\n" +
+                               "আমি আমার পুরো জীবন তোমার সাথে কাটাতে চাই 💖\n\n" +
+                               "তোমার উত্তর শুনতে উতলা হয়ে আছি...";
+            
+            // কাস্টম এলার্ট বক্স স্টাইল
+            const response = confirm(proposalText + "\n\nOK চাপলে 'হ্যাঁ' 😊\nCancel চাপলে 'না'");
+            
+            if (response) {
+                // হ্যাঁ বললে
+                const celebration = document.createElement('div');
+                celebration.innerHTML = '🎉💝🎊';
+                celebration.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 100px;
+                    z-index: 1000;
+                    animation: celebration 2s;
+                `;
+                document.body.appendChild(celebration);
+                
+                setTimeout(() => {
+                    celebration.remove();
+                    alert("💖\nআমি তোমাকে অনেক ভালোবাসি!");
+                }, 2000);
+            } else {
+                // না বললে
+                alert("তা হোক... আমি অপেক্ষা করব তোমার হ্যাঁ শোনার জন্য ❤️");
+            }
+        }
+        
+        // পেজ লোড হলে হৃদয় তৈরি
+        window.onload = function() {
+            createHearts();
+            
+            // CSS এনিমেশন যোগ
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes celebration {
+                    0% { transform: translate(-50%, -50%) scale(0); }
+                    50% { transform: translate(-50%, -50%) scale(1.5); }
+                    100% { transform: translate(-50%, -50%) scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+        };
+    </script>
+</body>
+</html>
